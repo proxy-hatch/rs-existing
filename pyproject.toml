@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rs-existing"
+version = "0.1.0"
+description = "A small greeting CLI that people use to try rapid-ship on an existing repository."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "greeting-tools",
+    "termcolor>=2.4",
+]
+
+[project.scripts]
+rs-existing = "rs_existing.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rs_existing"]
+
+[tool.uv.sources]
+greeting-tools = { workspace = true }
+
+[tool.uv.workspace]
+members = ["tools/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "PT"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "tests"]
+disallow_untyped_defs = true
+warn_return_any = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "tools/greeting-tools/tests"]
+addopts = ["-ra"]
