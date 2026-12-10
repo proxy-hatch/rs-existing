@@ -1,6 +1,6 @@
 # rs-existing
 
-rs-existing is this repository's product. Replace this paragraph with one that says what it does and who uses it.
+rs-existing is a small greeting command-line tool: `rs-existing [NAME]` prints `Hello, <Name>!`. People use it as a sample project for trying rapid-ship on an existing repository.
 
 ## Commands
 
@@ -18,7 +18,7 @@ rs-existing is this repository's product. Replace this paragraph with one that s
 | Worked examples of similar, bigger features | [Golden paths](docs/golden-paths/README.md) |
 | The one supported way to do a recurring task | [Patterns](docs/patterns/README.md) |
 | Where golden paths and Patterns live | [Documentation](docs/AGENTS.md) |
-| This project's devctl verbs and check steps | [Tools](tools/AGENTS.md) |
+| This project's devctl verbs and check steps, and the `greeting-tools` package | [Tools](tools/AGENTS.md) |
 | Product code | [Source](src/AGENTS.md) |
 | Tests, and which count as unit tests | [Tests](tests/AGENTS.md) |
 
@@ -56,5 +56,5 @@ Add a row for each directory guide.
 
 ## Shared language and decisions
 
-- Record the project's terms in `GLOSSARY.md` and its decisions in `docs/adr/`. A new project has neither until it records the first.
+- Record the project's terms in `GLOSSARY.md` and its decisions in `docs/adr/`. This project has neither yet; create each with its first entry.
 - Follow the `rs-writing` skill for prose and the `rs-ponytail` skill for building only what is needed.

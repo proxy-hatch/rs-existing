@@ -2,17 +2,18 @@
 
 ## Purpose and context
 
-Replace this paragraph with what rs-existing is for, who and what it works with, and the limits it works within.
+rs-existing is a small greeting command-line tool. `rs-existing [NAME]` prints `Hello, <Name>!`, and greets `World` when it gets no name. People use it as a sample project for trying rapid-ship on an existing repository. It needs Python 3.12 or later, takes one optional argument and keeps no state.
 
 ## Main parts
 
 | Part | Where | What it does |
 | --- | --- | --- |
-| Replace this row with one part of the system | `path/` | What the part does, in one sentence |
+| Command | `src/rs_existing/` | `cli.py` parses the optional name, builds the greeting with `greet` and prints it. The `rs-existing` script runs `main` from here. |
+| Name tidying | `tools/greeting-tools/` | The `greeting-tools` package, a uv workspace member that `rs-existing` depends on. `normalize_name` collapses runs of whitespace and capitalises each word. |
 
 ## How data moves
 
-Replace this section with how a request or a piece of data moves between the parts: where it enters, which parts change it, and where it is stored or returned.
+The name enters as the optional `NAME` argument of `main` in `cli.py`, which defaults to `world`. `greet` passes it to `greeting_tools.normalize_name` and wraps the result as `Hello, <Name>!`. `main` prints that line to standard output and returns exit code 0. Nothing is stored.
 
 ## Decisions
 
