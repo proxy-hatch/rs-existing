@@ -9,7 +9,7 @@ rs-existing is a small greeting command-line tool. `rs-existing [NAME]` prints `
 | Part | Where | What it does |
 | --- | --- | --- |
 | Command | `src/rs_existing/` | `cli.py` parses the optional name, builds the greeting with `greet` and prints it. The `rs-existing` script runs `main` from here. |
-| Name tidying | `tools/greeting-tools/` | The `greeting-tools` package, a uv workspace member that `rs-existing` depends on. `normalize_name` collapses runs of whitespace and capitalises each word. |
+| Name tidying | `tools/greeting-tools/` | The `greeting-tools` package, a uv workspace member that `rs-existing` depends on. `normalize_name` collapses runs of whitespace and capitalises each word. It never imports `rs_existing`; the `contracts` check step enforces that. |
 
 ## How data moves
 
