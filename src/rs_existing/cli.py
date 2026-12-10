@@ -11,7 +11,7 @@ def greet(name: str) -> str:
     return f'Hello, {normalize_name(name)}!'
 
 
-def shout(name: str) -> str:
+def shout(name: str) -> str:  # noqa: V103  # rs-exception: EX-3
     """Return the greeting in capitals."""
     return greet(name).upper()
 
