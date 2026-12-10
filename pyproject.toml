@@ -19,6 +19,7 @@ rs-existing = "rs_existing.cli:main"
 [dependency-groups]
 dev = [
     "deptry>=0.25.1",
+    "import-linter>=2.15,<3",
     "mypy>=1.10",
     "pytest>=8",
     "ruff>=0.6",
@@ -44,18 +45,48 @@ extend-exclude = ["tools/devctl", ".agents"]
 quote-style = "single"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "PT"]
+select = [
+    "E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "PT",
+    "PGH", "ERA", "T20", "S", "TID", "PTH", "DTZ", "C90", "TD", "BLE", "ANN401",
+]
 external = ["V"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # pytest asserts
+"tools/greeting-tools/tests/**" = ["S101"]  # pytest asserts
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
 
 [tool.mypy]
 python_version = "3.12"
 files = ["src", "tests"]
-disallow_untyped_defs = true
-warn_return_any = true
+strict = true
+warn_unreachable = true
+# strict leaves these error codes off.
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "tools/greeting-tools/tests"]
-addopts = ["-ra"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.importlinter]
+root_packages = ["rs_existing", "greeting_tools"]
+include_external_packages = true   # the forbidden contract names pytest, an installed package
+
+[[tool.importlinter.contracts]]
+# Layers are listed top first; no layer imports a layer above it.
+name = "The command sits above the name tidying"
+type = "layers"
+layers = ["rs_existing", "greeting_tools"]
+
+[[tool.importlinter.contracts]]
+name = "Production code never imports the test framework"
+type = "forbidden"
+source_modules = ["rs_existing", "greeting_tools"]
+forbidden_modules = ["pytest"]
 
 [tool.vulture]
 paths = ["src", "tests", "tools/greeting-tools"]

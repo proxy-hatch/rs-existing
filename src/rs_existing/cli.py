@@ -1,4 +1,5 @@
 import argparse
+import sys
 from collections.abc import Sequence
 
 from greeting_tools import normalize_name
@@ -24,5 +25,5 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    print(greet(args.name))
+    sys.stdout.write(f'{greet(args.name)}\n')
     return 0
